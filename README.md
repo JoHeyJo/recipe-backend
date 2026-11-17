@@ -16,6 +16,16 @@ A backend API for managing recipes, recipe books, and sharing between users.
 
 ## Data Models
 
+## BOOK ROLES AND TYPES
+# BOOK ROLE 
+    owner = "owner"
+    collaborator = "collaborator"
+    viewer = "viewer"
+
+# BOOK TYPE
+    standard = "standard"
+    shared_inbox = "shared_inbox"
+
 ### User
 Stores user account information and links to their books.
 
