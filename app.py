@@ -69,8 +69,6 @@ def test():
 @route_error_handler
 def signup(authed_user_id):
     """Facilitates new user data, return token"""
-    if request.json["email"] != authed_user_id:
-        raise ForbiddenError("Sign up not authorized!")
     token = UserServices.authenticate_signup(request=request)
     return jsonify({"token": token})
 
@@ -134,6 +132,8 @@ def request_reset(email):
 @jwt_required()
 def confirm_reset(authed_user_id):
     """Resets User password"""
+    if request.json["email"] != authed_user_id:
+        raise ForbiddenError("Sign up not authorized!")
     message = UserServices.reset_password(user_id=authed_user_id, request=request.json)
     return jsonify(message)
 
